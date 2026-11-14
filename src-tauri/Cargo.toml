@@ -1,15 +1,15 @@
 [package]
-name = "muse-local"
+name = "personal-harness"
 # Authoritative app version; Tauri packaging and runtime consumers inherit it.
 version = "0.2.0"
-description = "Muse Local — desktop browser automation with human-like native input"
+description = "Personal Harness — desktop browser automation with human-like native input"
 authors = ["you"]
 edition = "2021"
 
 [lib]
 # The `_lib` suffix avoids a bin/lib name conflict on Windows,
 # see https://github.com/rust-lang/cargo/issues/8519
-name = "muse_local_lib"
+name = "personal_harness_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

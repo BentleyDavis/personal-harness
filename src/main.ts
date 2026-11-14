@@ -44,7 +44,7 @@ function withDefaults(cfg: Partial<LocalConfig>): LocalConfig {
 }
 
 // ---------- bottom console ----------
-const CONSOLE_H_KEY = "muse-local-console-height";
+const CONSOLE_H_KEY = "personal-harness-console-height";
 
 function buildConsole(): HTMLElement {
   const wrap = el(
@@ -467,7 +467,7 @@ async function render() {
 
   // header
   const head = el("div", "", "display:flex;align-items:center;gap:8px;margin-bottom:2px;");
-  head.append(el("strong", "Muse Local", "font-size:15px;"));
+  head.append(el("strong", "Personal Harness", "font-size:15px;"));
   head.append(el("span", `v${version}`, "font-size:11px;color:#9aa3b2;"));
   const st = el("div", "", "display:flex;align-items:center;font-size:12px;color:#9aa3b2;margin:4px 0 2px;");
   updateReady(cfg);

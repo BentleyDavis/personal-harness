@@ -1,5 +1,5 @@
 //! Secret storage (Windows): the Firebase token lives in Windows Credential
-//! Manager ("muse-local/firebase-token"), which is DPAPI-backed — encrypted
+//! Manager ("personal-harness/firebase-token"), which is DPAPI-backed — encrypted
 //! with a key derived from the user's Windows login. It never sits in
 //! plaintext on disk and never enters the repo.
 //!
@@ -14,7 +14,7 @@ mod win {
     use windows_sys::Win32::Foundation::GetLastError;
     use windows_sys::Win32::Security::Credentials::*;
 
-    const TARGET: &str = "muse-local/firebase-token";
+    const TARGET: &str = "personal-harness/firebase-token";
     const ERROR_NOT_FOUND: u32 = 1168;
 
     fn wide(s: &str) -> Vec<u16> {

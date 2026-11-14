@@ -306,7 +306,7 @@ fn page_result(
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    // Seed Documents/muse-local/config.json from the bundled default on
+    // Seed Documents/personal-harness/config.json from the bundled default on
     // first run (same pattern as auto-media-player), then read the saved
     // sidebar width before building so the initial layout matches it.
     if let Err(e) = config::ensure_config() {
@@ -368,7 +368,7 @@ pub fn run() {
         ])
         .setup(move |app| {
             let window = tauri::window::WindowBuilder::new(app, "main")
-                .title("Muse Local")
+                .title("Personal Harness")
                 .inner_size(1440.0, 900.0)
                 .maximized(true)
                 .build()?;
@@ -407,7 +407,7 @@ pub fn run() {
                         .map(String::from)
                 })
                 .unwrap_or_default();
-            eprintln!("muse-local: target_url from config = {:?}", target_url);
+            eprintln!("personal-harness: target_url from config = {:?}", target_url);
             let target: Option<tauri::webview::Url> = target_url.parse().ok();
             let blank: tauri::webview::Url = "about:blank".parse().unwrap();
             let load_app = app.handle().clone();
@@ -424,7 +424,7 @@ pub fn run() {
                                     && matches!(payload.url().scheme(), "http" | "https");
                         }
                         let Ok(mut pending) = state.pending_navigation.lock() else {
-                            eprintln!("muse-local: navigation state lock poisoned");
+                            eprintln!("personal-harness: navigation state lock poisoned");
                             return;
                         };
                         let Some(request) = pending.as_mut() else {
@@ -457,11 +457,11 @@ pub fn run() {
             match target {
                 Some(u) => {
                     if let Err(e) = site_wv.navigate(u) {
-                        eprintln!("muse-local: site navigate failed: {}", e);
+                        eprintln!("personal-harness: site navigate failed: {}", e);
                     }
                 }
                 None => {
-                    eprintln!("muse-local: no valid targetUrl — site webview left on about:blank");
+                    eprintln!("personal-harness: no valid targetUrl — site webview left on about:blank");
                 }
             };
 

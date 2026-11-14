@@ -1,4 +1,4 @@
-# AGENTS.md — Muse Local
+# AGENTS.md — Personal Harness
 
 Tauri desktop app: sites run in the app's own webview; control via the
 injected init script + Rust native input + Firebase command channel.

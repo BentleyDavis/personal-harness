@@ -1,6 +1,6 @@
-# Muse Local: AI control guide
+# Personal Harness: AI control guide
 
-Operational reference for AI agents and callers controlling Muse Local.
+Operational reference for AI agents and callers controlling Personal Harness.
 For the app overview, see the [README](../README.md).
 
 Quick reference: [caller workflow](#caller-workflow),
@@ -389,7 +389,7 @@ coordinates are interchangeable.
 1. Install Rust (stable) and Node 20+.
 2. `npm install`
 3. `npm run tauri:dev`
-4. First run: the app seeds `Documents/muse-local/config.json` from the
+4. First run: the app seeds `Documents/personal-harness/config.json` from the
    bundled default. Press Escape to unlock input, fill in your Firebase values
    in the sidebar, and select the target website. Sign into that site inside
    the app as needed; this session is separate from your regular browser.
@@ -401,7 +401,7 @@ Build the installer: `npm run tauri:build` → NSIS `.exe` in
 
 Set the Firebase token using the sidebar's **Save token** control. It is
 stored in **Windows Credential Manager** under
-`muse-local/firebase-token` (DPAPI-backed: encrypted with your Windows
+`personal-harness/firebase-token` (DPAPI-backed: encrypted with your Windows
 login). `get_config` merges it into the in-memory config at runtime, and
 `set_firebase_token` scrubs any real token out of the on-disk file, so the
 secret never sits in plaintext and never enters the repo.
@@ -468,7 +468,7 @@ the file:
 "humanInput": { "typingWpm": 55, "mouseSpeed": 1.0, "minWaitSeconds": 0.1, "maxWaitSeconds": 10 }
 ```
 
-## Config — Documents/muse-local/config.json
+## Config — Documents/personal-harness/config.json
 
 ```json
 {
@@ -526,7 +526,7 @@ if you used those example rules, update them in the Firebase console.
 ## Troubleshooting
 
 Sidebar console messages are also saved as JSON lines in
-`Documents/muse-local/logs/console.log`, including source, level, text, and
+`Documents/personal-harness/logs/console.log`, including source, level, text, and
 epoch-millisecond timestamp. The file rotates at about 5 MB to
 `console.previous.log`, retaining one previous file. Clearing the visible
 console does not delete these files. File-write failures appear in the sidebar.
@@ -709,7 +709,7 @@ outside the sidebar, including elsewhere on the desktop.
    toward Stop/Done is not saved. Wait for the completion indicator before
    returning to the sidebar if you want to keep your last intended movement.
 5. Each movement is saved separately in
-   `Documents/muse-local/recordings/rec-<epoch>-<uuid>.json`.
+   `Documents/personal-harness/recordings/rec-<epoch>-<uuid>.json`.
    Short or degenerate movements (fewer than 3 points, path length under 8
    pixels, or endpoints less than 4 pixels apart) are discarded and counted.
    Old recordings remain compatible. `mouse` picks randomly from the 3

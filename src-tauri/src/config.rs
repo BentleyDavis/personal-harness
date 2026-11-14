@@ -1,4 +1,4 @@
-//! App configuration: Documents/muse-local/config.json, seeded from the
+//! App configuration: Documents/personal-harness/config.json, seeded from the
 //! bundled default on first run (same pattern as auto-media-player).
 //!
 //! The Firebase token is NOT kept here — it lives in Windows Credential
@@ -9,7 +9,7 @@ use serde_json::Value;
 use std::fs;
 use std::path::PathBuf;
 
-pub const APP_DIR_NAME: &str = "muse-local";
+pub const APP_DIR_NAME: &str = "personal-harness";
 const CONFIG_FILE: &str = "config.json";
 const DEFAULT_CONFIG: &str = include_str!("../defaults/config.json");
 
@@ -157,7 +157,7 @@ fn validate(cfg: &Value) -> Result<(), String> {
 pub fn save_config(mut config: Value) -> Result<(), String> {
     validate(&config)?;
     eprintln!(
-        "muse-local: save_config databaseURL={:?} node={:?} targetUrl={:?}",
+        "personal-harness: save_config databaseURL={:?} node={:?} targetUrl={:?}",
         config
             .pointer("/firebase/databaseURL")
             .and_then(|v| v.as_str()),

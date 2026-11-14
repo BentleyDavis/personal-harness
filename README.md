@@ -1,6 +1,6 @@
-# Muse Local
+# Personal Harness
 
-Muse Local is a Windows desktop app that lets Muse or another AI operate
+Personal Harness is a Windows desktop app that lets Muse or another AI operate
 websites on your PC. It supports page inspection, scripts, navigation, and
 native mouse and keyboard interaction in a dedicated website pane.
 

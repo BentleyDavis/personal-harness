@@ -387,7 +387,7 @@ pub fn install_indicator(app: &tauri::AppHandle) -> Result<(), String> {
                 return;
             }
             if current != previous {
-                if let Err(error) = main.set_title(&format!("{text} | Muse Local")) {
+                if let Err(error) = main.set_title(&format!("{text} | Personal Harness")) {
                     fail(format!("input status title failed: {error}"));
                     return;
                 }
